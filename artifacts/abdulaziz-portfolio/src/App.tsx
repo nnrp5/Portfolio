@@ -20,7 +20,6 @@ const navigation = [
   ['Skills', 'skills'],
   ['Projects', 'projects'],
   ['Education', 'education'],
-  ['Certifications', 'certifications'],
   ['Contact', 'contact'],
 ] as const;
 
@@ -226,7 +225,6 @@ function App() {
                     <div className="absolute inset-0 opacity-35" style={{ backgroundImage: 'linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)', backgroundSize: '42px 42px', maskImage: 'radial-gradient(ellipse at center, black 5%, transparent 75%)' }} />
                     <div className="relative flex flex-col items-center">
                       <span className="font-display text-4xl font-semibold tracking-[-.06em] text-[var(--copper)]/85">{project.name}</span>
-                      <span className="mt-3 rounded-full border border-[var(--line)] bg-[var(--paper)]/60 px-3 py-1.5 font-mono text-[9px] tracking-[.1em] text-[var(--quiet)]">PROJECT PREVIEW NOT PROVIDED</span>
                     </div>
                     <span className="absolute right-5 top-5 font-mono text-[10px] text-[var(--quiet)]">0{index + 1}</span>
                   </div>
@@ -237,7 +235,7 @@ function App() {
                       {project.description || 'Description can be added here when project details are ready.'}
                     </p>
                     <div className="mt-4 flex flex-wrap items-center gap-2">
-                      {project.stack.length ? project.stack.map((item) => <span className="rounded-full border border-[var(--line)] px-3 py-1.5 text-[10px] text-[var(--quiet)]" key={item}>{item}</span>) : <span className="font-mono text-[10px] text-[var(--quiet)]">TECH STACK NOT LISTED</span>}
+                      {project.stack.map((item) => <span className="rounded-full border border-[var(--line)] px-3 py-1.5 text-[10px] text-[var(--quiet)]" key={item}>{item}</span>)}
                     </div>
                     <a className="mt-7 inline-flex items-center gap-2 border-b border-[var(--copper)]/55 pb-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:text-[var(--copper)]" href={project.url} target="_blank" rel="noreferrer">
                       Visit project <ArrowUpRight size={14} />
@@ -250,9 +248,9 @@ function App() {
         </section>
 
         <section id="education" className="section-pad border-y border-[var(--line)] bg-[hsl(var(--secondary)/.34)]">
-          <div className="shell grid gap-12 md:grid-cols-[.7fr_1.3fr] md:gap-20">
-            <div className="reveal"><p className="eyebrow mb-5">04 / Education</p><h2 className="section-title">Where the<br />work begins.</h2></div>
-            <div className="reveal delay-1">
+          <div className="shell">
+            <p className="eyebrow reveal mb-8">04 / Education</p>
+            <div className="reveal delay-1 max-w-[800px]">
               <div className="flex gap-5 rounded-2xl border border-[var(--line)] bg-[var(--paper)]/55 p-6 md:p-8">
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[var(--copper)]/10 text-[var(--copper)]"><GraduationCap size={22} strokeWidth={1.5} /></span>
                 <div className="flex-1">
@@ -267,28 +265,10 @@ function App() {
           </div>
         </section>
 
-        <section id="certifications" className="section-pad">
-          <div className="shell grid gap-10 md:grid-cols-[.7fr_1.3fr] md:gap-20">
-            <div className="reveal"><p className="eyebrow mb-5">05 / Certifications</p><h2 className="section-title">Still writing<br />this chapter.</h2></div>
-            <div className="reveal delay-1 flex min-h-[220px] flex-col justify-center rounded-2xl border border-dashed border-[var(--line)] p-7 md:px-10">
-              {portfolio.certifications.length ? portfolio.certifications.map((certificate) => (
-                <div className="border-b border-[var(--line)] py-4 last:border-0" key={`${certificate.name}-${certificate.issuer}`}>
-                  <p className="font-display text-lg">{certificate.name}</p><p className="mt-1 text-xs text-[var(--quiet)]">{certificate.issuer}{certificate.date ? ` · ${certificate.date}` : ''}</p>
-                </div>
-              )) : (
-                <>
-                  <span className="font-mono text-[10px] tracking-[.13em] text-[var(--copper)]">NO CREDENTIALS ADDED</span>
-                  <p className="mt-4 max-w-[440px] font-display text-xl leading-relaxed tracking-[-.02em]">No certifications to share yet. This section will be updated when there’s something real to add.</p>
-                </>
-              )}
-            </div>
-          </div>
-        </section>
-
         <section id="contact" className="section-pad border-t border-[var(--line)] bg-[hsl(var(--secondary)/.34)]">
           <div className="shell">
             <div className="reveal mb-12">
-              <p className="eyebrow mb-5">06 / Contact</p>
+              <p className="eyebrow mb-5">05 / Contact</p>
               <h2 className="section-title max-w-[740px]">Have something<br />in mind? <span className="text-[var(--copper)]">Let’s talk.</span></h2>
             </div>
             <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">

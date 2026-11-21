@@ -19,7 +19,7 @@ export const portfolio = {
       'Continuous learning',
     ],
   },
-  skills: ['Python', 'Java', 'Software Engineering', 'Web Development'],
+  skills: ['Python', 'Java', 'Web Development'],
   projects: [
     {
       name: 'CLARIO',
@@ -44,7 +44,6 @@ export const portfolio = {
     location: 'Kuwait',
     expected: '2028',
   },
-  certifications: [] as { name: string; issuer: string; date?: string }[],
   currentlyLearning: ['JavaScript'],
   contact: {
     email: 'AbdulazizAlhamada.personal@outlook.com',
