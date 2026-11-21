@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Abdulaziz Ali Hamada — Portfolio"
+description = "A personal portfolio for Abdulaziz Ali Hamada, an Information Technology student in Kuwait building toward a career in backend software engineering. The site presents his background, skills, selected projects, education, learning journey, and contact details."
+version = "1.0.0"
+id = "artifacts/abdulaziz-portfolio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23278
+
+[services.development]
+run = "pnpm --filter @workspace/abdulaziz-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/abdulaziz-portfolio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/abdulaziz-portfolio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23278"
+BASE_PATH = "/"
