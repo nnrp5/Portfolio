@@ -156,10 +156,6 @@ function App() {
                 </div>
               </div>
             </div>
-            <div className="reveal mt-20 flex items-center justify-between border-t border-[var(--line)] pt-5 text-[10px] tracking-[.13em] text-[var(--quiet)] md:mt-28">
-              <span>ASPIRING BACKEND SOFTWARE ENGINEER</span>
-              <a href="#about" className="flex items-center gap-2 transition-colors hover:text-[var(--copper)]">SCROLL TO EXPLORE <ArrowDown size={13} /></a>
-            </div>
           </div>
         </section>
 
@@ -172,9 +168,6 @@ function App() {
             <div className="reveal delay-1 pt-2">
               <p className="max-w-[650px] text-lg leading-8 text-[var(--ink)] md:text-[21px]">
                 I’m studying Information Technology at <span className="text-[var(--copper)]">{portfolio.about.university}</span> in {portfolio.about.location}. I’m drawn to the craft of turning a problem into a practical, well-considered solution.
-              </p>
-              <p className="mt-5 max-w-[620px] text-sm leading-7 text-[var(--quiet)]">
-                My interests span software engineering and programming, with problem-solving at the heart of how I approach a project. I’m building experience through practical work and staying open to what there is still to learn.
               </p>
               <div className="mt-9 flex flex-wrap gap-2">
                 {portfolio.about.interests.map((interest) => (
