@@ -5,12 +5,18 @@ import {
   ArrowUpRight,
   ChevronUp,
   Code2,
+  Download,
   GraduationCap,
+  Handshake,
   Layers3,
   Mail,
   Menu,
   Moon,
+  BriefcaseBusiness,
+  FolderKanban,
+  HeartHandshake,
   Sun,
+  Users,
   X,
 } from 'lucide-react';
 import { portfolio } from './data/portfolio';
@@ -20,8 +26,17 @@ const navigation = [
   ['Skills', 'skills'],
   ['Projects', 'projects'],
   ['Education', 'education'],
+  ['Opportunities', 'opportunities'],
   ['Contact', 'contact'],
 ] as const;
+
+const opportunities = [
+  { label: 'Internships', icon: BriefcaseBusiness },
+  { label: 'Part-Time Opportunities', icon: FolderKanban },
+  { label: 'Volunteering', icon: HeartHandshake },
+  { label: 'Collaborative Projects', icon: Users },
+  { label: 'Entry-Level IT Opportunities', icon: Handshake },
+];
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -150,8 +165,11 @@ function App() {
                   <h2 className="font-display text-2xl leading-tight tracking-[-.04em] md:text-[1.7rem]">{portfolio.identity.headline}</h2>
                   <p className="mt-4 max-w-[440px] text-sm leading-7 text-[var(--quiet)] md:text-[15px]">{portfolio.identity.introduction}</p>
                 </div>
-                <div className="reveal delay-3 flex flex-wrap gap-3 md:justify-end">
-                  <a className="button-primary rounded-full px-5 py-3.5 text-xs font-semibold" href="#projects">Explore my work <ArrowDown size={15} /></a>
+                <div className="reveal delay-3 flex flex-wrap items-center gap-3 md:justify-end">
+                  <div className="flex flex-col items-start gap-3">
+                    <a className="button-primary rounded-full px-5 py-3.5 text-xs font-semibold" href="#projects">Explore my work <ArrowDown size={15} /></a>
+                    <a className="button-quiet rounded-full px-5 py-3.5 text-xs font-semibold" href="/Abdulaziz-Ali-Hamada-CV.pdf" download="Abdulaziz-Ali-Hamada-CV.pdf">Download My CV <Download size={15} /></a>
+                  </div>
                   <a className="button-quiet rounded-full px-5 py-3.5 text-xs font-semibold" href="#contact">Get in touch <ArrowRight size={15} /></a>
                 </div>
               </div>
@@ -258,16 +276,44 @@ function App() {
           </div>
         </section>
 
+        <section id="opportunities" className="section-pad border-b border-[var(--line)]">
+          <div className="shell grid gap-12 md:grid-cols-[.8fr_1.2fr] md:gap-20">
+            <div className="reveal">
+              <p className="eyebrow mb-5">05 / What’s next</p>
+              <h2 className="section-title">Open to<br /><span className="text-[var(--copper)]">Opportunities</span></h2>
+              <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[var(--copper)]/35 bg-[var(--copper)]/[.07] px-4 py-2.5 text-xs font-medium text-[var(--ink)]">
+                <span className="relative flex size-2" aria-hidden="true"><span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--copper)] opacity-35" /><span className="relative inline-flex size-2 rounded-full bg-[var(--copper)]" /></span>
+                <span>Open to Opportunities</span>
+              </div>
+            </div>
+            <div className="reveal delay-1 pt-2">
+              <p className="max-w-[650px] text-lg leading-8 text-[var(--ink)] md:text-[21px]">
+                I’m always interested in exploring opportunities to grow, gain practical experience and contribute to meaningful technology projects.
+              </p>
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                {opportunities.map(({ label, icon: Icon }, index) => (
+                  <div key={label} className={`opportunity-item flex min-h-[72px] items-center gap-4 rounded-xl border border-[var(--line)] bg-[var(--card)]/55 px-4 py-4 transition-colors hover:border-[var(--copper)]/55 ${index === opportunities.length - 1 ? 'sm:col-span-2' : ''}`}>
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[var(--copper)]/10 text-[var(--copper)]"><Icon size={17} strokeWidth={1.7} /></span>
+                    <span className="text-sm text-[var(--ink)]">{label}</span>
+                  </div>
+                ))}
+              </div>
+              <a className="button-primary mt-8 rounded-full px-5 py-3.5 text-xs font-semibold" href="#contact">Let’s Connect <ArrowRight size={15} /></a>
+            </div>
+          </div>
+        </section>
+
         <section id="contact" className="section-pad border-t border-[var(--line)] bg-[hsl(var(--secondary)/.34)]">
           <div className="shell">
             <div className="reveal mb-12">
-              <p className="eyebrow mb-5">05 / Contact</p>
+              <p className="eyebrow mb-5">06 / Contact</p>
               <h2 className="section-title max-w-[740px]">Have something<br />in mind? <span className="text-[var(--copper)]">Let’s talk.</span></h2>
             </div>
             <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
               <div className="reveal">
                 <p className="max-w-[360px] text-sm leading-7 text-[var(--quiet)]">A question, an idea, or just want to connect? Send a note and it’ll open in your email app, ready for you to review.</p>
                 <a href={`mailto:${portfolio.contact.email}`} className="mt-7 inline-flex min-w-0 items-center gap-3 break-all text-sm transition-colors hover:text-[var(--copper)]"><Mail size={16} className="shrink-0 text-[var(--copper)]" />{portfolio.contact.email}</a>
+                <a href="/Abdulaziz-Ali-Hamada-CV.pdf" download="Abdulaziz-Ali-Hamada-CV.pdf" className="button-quiet mt-6 rounded-full px-5 py-3.5 text-xs font-semibold">Download My CV <Download size={15} /></a>
                 <div className="mt-9 grid gap-4 border-t border-[var(--line)] pt-6 text-xs">
                   <a className="flex items-center justify-between text-[var(--quiet)] transition-colors hover:text-[var(--copper)]" href={portfolio.contact.linkedin} target="_blank" rel="noreferrer"><span>LinkedIn</span><ArrowUpRight size={14} /></a>
                   <a className="flex items-center justify-between text-[var(--quiet)] transition-colors hover:text-[var(--copper)]" href={portfolio.contact.githubUrl} target="_blank" rel="noreferrer"><span>GitHub <span className="ml-1 font-mono text-[10px]">{portfolio.contact.github}</span></span><ArrowUpRight size={14} /></a>

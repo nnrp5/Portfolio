@@ -116,6 +116,8 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 30; pointer-even
 .project-card { background: hsl(var(--card)); border: 1px solid var(--line); transition: border-color .25s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
 .project-card:hover { border-color: hsl(var(--primary) / .65); transform: translateY(-5px); }
 .project-art { background: linear-gradient(145deg, hsl(var(--primary) / .13), transparent 64%), hsl(var(--secondary)); }
+.opportunity-item { transition: border-color .25s ease, transform .25s cubic-bezier(.2,.7,.2,1); }
+.opportunity-item:hover { transform: translateY(-2px); }
 .menu-panel { animation: menu-in .22s ease both; transform-origin: top right; }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .orbit { animation: orbit 24s linear infinite; transform-origin: center; }
