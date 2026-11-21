@@ -165,12 +165,10 @@ function App() {
                   <h2 className="font-display text-2xl leading-tight tracking-[-.04em] md:text-[1.7rem]">{portfolio.identity.headline}</h2>
                   <p className="mt-4 max-w-[440px] text-sm leading-7 text-[var(--quiet)] md:text-[15px]">{portfolio.identity.introduction}</p>
                 </div>
-                <div className="reveal delay-3 flex flex-wrap items-center gap-3 md:justify-end">
-                  <div className="flex flex-col items-start gap-3">
-                    <a className="button-primary rounded-full px-5 py-3.5 text-xs font-semibold" href="#projects">Explore my work <ArrowDown size={15} /></a>
-                    <a className="button-quiet rounded-full px-5 py-3.5 text-xs font-semibold" href="/Abdulaziz-Ali-Hamada-CV.pdf" download="Abdulaziz-Ali-Hamada-CV.pdf">Download My CV <Download size={15} /></a>
-                  </div>
-                  <a className="button-quiet rounded-full px-5 py-3.5 text-xs font-semibold" href="#contact">Get in touch <ArrowRight size={15} /></a>
+                <div className="reveal delay-3 grid w-full max-w-[360px] grid-cols-2 gap-3 md:justify-self-end">
+                  <a className="button-primary w-full justify-center rounded-full px-3 py-3.5 text-[10px] font-semibold sm:px-4 sm:text-xs xl:px-5" href="#projects">Explore my work <ArrowDown size={15} /></a>
+                  <a className="button-quiet w-full justify-center rounded-full px-3 py-3.5 text-[10px] font-semibold sm:px-4 sm:text-xs xl:px-5" href="#contact">Get in touch <ArrowRight size={15} /></a>
+                  <a className="button-quiet col-span-2 w-fit rounded-full px-4 py-3.5 text-xs font-semibold" href="/Abdulaziz-Ali-Hamada-CV.pdf" download="Abdulaziz-Ali-Hamada-CV.pdf">Download My CV <Download size={15} /></a>
                 </div>
               </div>
             </div>

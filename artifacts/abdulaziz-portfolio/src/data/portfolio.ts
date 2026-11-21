@@ -1,7 +1,7 @@
 export const portfolio = {
   identity: {
     name: 'Abdulaziz Ali Hamada',
-    initials: 'AA',
+    initials: 'A',
     field: 'Information Technology',
     location: 'Kuwait',
     headline: 'Building ideas into digital experiences.',
