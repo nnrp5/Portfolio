@@ -79,8 +79,8 @@ function App() {
   }
 
   return (
-    <div className="min-h-[100dvh] overflow-clip">
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-[var(--line)] bg-[var(--paper)]/90 backdrop-blur-xl">
+    <div className="min-h-screen min-h-[100dvh] overflow-x-hidden">
+      <header className="safe-header fixed inset-x-0 top-0 z-40 border-b border-[var(--line)] bg-[var(--paper)]/90 backdrop-blur-xl">
         <div className="shell flex h-[76px] items-center justify-between">
           <a href="#top" onClick={closeMenu} className="group flex items-center gap-3" aria-label="Abdulaziz Ali Hamada, home">
             <span className="flex size-10 items-center justify-center rounded-xl border border-[var(--copper)]/55 font-mono text-xs text-[var(--copper)] transition-colors group-hover:bg-[var(--copper)] group-hover:text-[var(--paper)]">
@@ -95,7 +95,7 @@ function App() {
           </nav>
           <div className="flex items-center gap-2">
             <button
-              className="flex size-10 items-center justify-center rounded-full border border-[var(--line)] text-[var(--quiet)] transition-colors hover:border-[var(--copper)] hover:text-[var(--copper)]"
+              className="flex size-11 items-center justify-center rounded-full border border-[var(--line)] text-[var(--quiet)] transition-colors hover:border-[var(--copper)] hover:text-[var(--copper)]"
               type="button"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
@@ -104,7 +104,7 @@ function App() {
               {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
             <button
-              className="flex size-10 items-center justify-center rounded-full border border-[var(--line)] text-[var(--quiet)] transition-colors hover:border-[var(--copper)] hover:text-[var(--copper)] lg:hidden"
+              className="flex size-11 items-center justify-center rounded-full border border-[var(--line)] text-[var(--quiet)] transition-colors hover:border-[var(--copper)] hover:text-[var(--copper)] lg:hidden"
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-expanded={menuOpen}
@@ -116,7 +116,7 @@ function App() {
           </div>
         </div>
         {menuOpen && (
-          <nav id="mobile-menu" className="menu-panel shell absolute inset-x-0 top-[68px] rounded-2xl border border-[var(--line)] bg-[var(--card)] p-3 shadow-2xl lg:hidden" aria-label="Mobile navigation">
+          <nav id="mobile-menu" className="menu-panel shell absolute inset-x-0 top-[calc(68px+env(safe-area-inset-top,0px))] rounded-2xl border border-[var(--line)] bg-[var(--card)] p-3 shadow-2xl lg:hidden" aria-label="Mobile navigation">
             {navigation.map(([label, id], index) => (
               <a
                 key={id}
@@ -132,7 +132,7 @@ function App() {
       </header>
 
       <main id="top">
-        <section className="relative flex min-h-[760px] items-center overflow-hidden pt-[76px] md:min-h-[850px]">
+        <section className="relative flex min-h-[760px] items-center overflow-hidden pt-[calc(76px+env(safe-area-inset-top,0px))] md:min-h-[850px]">
           <div className="absolute -right-40 top-24 size-[540px] rounded-full border border-[var(--line)]/70 md:right-[-90px] md:top-20 md:size-[720px]" />
           <div className="orbit absolute -right-20 top-44 size-[400px] rounded-full border border-dashed border-[var(--copper)]/25 md:right-[-10px] md:top-40 md:size-[570px]">
             <span className="absolute left-[12%] top-[18%] size-2 rounded-full bg-[var(--copper)] shadow-[0_0_0_8px_hsl(var(--primary)/.1)]" />
@@ -267,7 +267,7 @@ function App() {
             <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
               <div className="reveal">
                 <p className="max-w-[360px] text-sm leading-7 text-[var(--quiet)]">A question, an idea, or just want to connect? Send a note and it’ll open in your email app, ready for you to review.</p>
-                <a href={`mailto:${portfolio.contact.email}`} className="mt-7 inline-flex items-center gap-3 text-sm transition-colors hover:text-[var(--copper)]"><Mail size={16} className="text-[var(--copper)]" />{portfolio.contact.email}</a>
+                <a href={`mailto:${portfolio.contact.email}`} className="mt-7 inline-flex min-w-0 items-center gap-3 break-all text-sm transition-colors hover:text-[var(--copper)]"><Mail size={16} className="shrink-0 text-[var(--copper)]" />{portfolio.contact.email}</a>
                 <div className="mt-9 grid gap-4 border-t border-[var(--line)] pt-6 text-xs">
                   <a className="flex items-center justify-between text-[var(--quiet)] transition-colors hover:text-[var(--copper)]" href={portfolio.contact.linkedin} target="_blank" rel="noreferrer"><span>LinkedIn</span><ArrowUpRight size={14} /></a>
                   <a className="flex items-center justify-between text-[var(--quiet)] transition-colors hover:text-[var(--copper)]" href={portfolio.contact.githubUrl} target="_blank" rel="noreferrer"><span>GitHub <span className="ml-1 font-mono text-[10px]">{portfolio.contact.github}</span></span><ArrowUpRight size={14} /></a>
@@ -277,14 +277,14 @@ function App() {
               <form className="reveal delay-1 space-y-5" onSubmit={submitContact}>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <label className="block text-xs text-[var(--quiet)]" htmlFor="contact-name">Your name
-                    <input className="contact-input mt-2.5 block w-full rounded-xl px-4 py-3.5 text-sm" id="contact-name" name="name" placeholder="Name" autoComplete="name" required maxLength={100} />
+                    <input className="contact-input mt-2.5 block w-full rounded-xl px-4 py-3.5 text-base sm:text-sm" id="contact-name" name="name" placeholder="Name" autoComplete="name" required maxLength={100} />
                   </label>
                   <label className="block text-xs text-[var(--quiet)]" htmlFor="contact-email">Email address
-                    <input className="contact-input mt-2.5 block w-full rounded-xl px-4 py-3.5 text-sm" id="contact-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" required maxLength={254} />
+                    <input className="contact-input mt-2.5 block w-full rounded-xl px-4 py-3.5 text-base sm:text-sm" id="contact-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" required maxLength={254} />
                   </label>
                 </div>
                 <label className="block text-xs text-[var(--quiet)]" htmlFor="contact-message">Message
-                  <textarea className="contact-input mt-2.5 block min-h-[150px] w-full resize-y rounded-xl px-4 py-3.5 text-sm" id="contact-message" name="message" placeholder="What would you like to talk about?" required minLength={8} maxLength={3000} />
+                  <textarea className="contact-input mt-2.5 block min-h-[150px] w-full resize-y rounded-xl px-4 py-3.5 text-base sm:text-sm" id="contact-message" name="message" placeholder="What would you like to talk about?" required minLength={8} maxLength={3000} />
                 </label>
                 <div className="flex flex-wrap items-center gap-4">
                   <button className="button-primary rounded-full px-5 py-3.5 text-xs font-semibold" type="submit">Prepare email <ArrowUpRight size={15} /></button>
@@ -306,7 +306,7 @@ function App() {
       </footer>
 
       {showTop && (
-        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" className="fixed bottom-5 right-5 z-30 flex size-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card)] text-[var(--copper)] shadow-lg transition-transform hover:-translate-y-1 md:bottom-8 md:right-8">
+        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] right-[calc(1.25rem+env(safe-area-inset-right,0px))] z-30 flex size-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card)] text-[var(--copper)] shadow-lg transition-transform hover:-translate-y-1 md:bottom-[calc(2rem+env(safe-area-inset-bottom,0px))] md:right-[calc(2rem+env(safe-area-inset-right,0px))]">
           <ChevronUp size={19} />
         </button>
       )}
