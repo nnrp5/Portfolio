@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Award,
   ChevronUp,
   Code2,
   Download,
@@ -26,6 +27,7 @@ const navigation = [
   ['Skills', 'skills'],
   ['Projects', 'projects'],
   ['Education', 'education'],
+  ['Certifications', 'certifications'],
   ['Opportunities', 'opportunities'],
   ['Contact', 'contact'],
 ] as const;
@@ -274,10 +276,49 @@ function App() {
           </div>
         </section>
 
+        <section id="certifications" className="section-pad border-b border-[var(--line)]">
+          <div className="shell">
+            <p className="eyebrow reveal mb-8">05 / Certifications</p>
+            <div className="rounded-2xl border border-[var(--line)] bg-[var(--card)]/55">
+              {portfolio.certifications.map((certification) => (
+                <article className="reveal grid gap-7 p-4 sm:p-6 lg:grid-cols-[minmax(220px,.72fr)_1.28fr] lg:items-center" key={certification.title}>
+                  <a
+                    className="block overflow-hidden rounded-xl border border-[var(--line)] bg-white"
+                    href={certification.file}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open ${certification.title} certificate PDF`}
+                  >
+                    <img
+                      className="block h-auto w-full object-contain"
+                      src={certification.image}
+                      alt={`${certification.title} certificate, presented by ${certification.provider}`}
+                    />
+                  </a>
+                  <div className="py-2 sm:py-4">
+                    <p className="eyebrow text-[10px]">{certification.provider} · {certification.program}</p>
+                    <div className="mt-5 flex size-11 items-center justify-center rounded-xl bg-[var(--copper)]/10 text-[var(--copper)]">
+                      <Award size={20} strokeWidth={1.6} />
+                    </div>
+                    <h2 className="font-display mt-5 text-2xl font-semibold tracking-[-.04em] md:text-3xl">{certification.title}</h2>
+                    <p className="mt-4 max-w-[520px] text-sm leading-7 text-[var(--quiet)]">{certification.description}</p>
+                    <div className="mt-6 flex flex-wrap items-center gap-4">
+                      <span className="rounded-full border border-[var(--line)] px-3 py-1.5 font-mono text-[10px] text-[var(--quiet)]">{certification.issued}</span>
+                      <a className="inline-flex items-center gap-2 border-b border-[var(--copper)]/55 pb-1.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:text-[var(--copper)]" href={certification.file} target="_blank" rel="noreferrer">
+                        Open certificate PDF <ArrowUpRight size={14} />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="opportunities" className="section-pad border-b border-[var(--line)]">
           <div className="shell grid gap-12 md:grid-cols-[.8fr_1.2fr] md:gap-20">
             <div className="reveal">
-              <p className="eyebrow mb-5">05 / What’s next</p>
+              <p className="eyebrow mb-5">06 / What’s next</p>
               <h2 className="section-title">Open to<br /><span className="text-[var(--copper)]">Opportunities</span></h2>
               <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[var(--copper)]/35 bg-[var(--copper)]/[.07] px-4 py-2.5 text-xs font-medium text-[var(--ink)]">
                 <span className="relative flex size-2" aria-hidden="true"><span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--copper)] opacity-35" /><span className="relative inline-flex size-2 rounded-full bg-[var(--copper)]" /></span>
@@ -304,7 +345,7 @@ function App() {
         <section id="contact" className="section-pad border-t border-[var(--line)] bg-[hsl(var(--secondary)/.34)]">
           <div className="shell">
             <div className="reveal mb-12">
-              <p className="eyebrow mb-5">06 / Contact</p>
+              <p className="eyebrow mb-5">07 / Contact</p>
               <h2 className="section-title max-w-[740px]">Have something<br />in mind? <span className="text-[var(--copper)]">Let’s talk.</span></h2>
             </div>
             <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">

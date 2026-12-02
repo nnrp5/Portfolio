@@ -44,6 +44,18 @@ export const portfolio = {
     location: 'Kuwait',
     expected: '2028',
   },
+  certifications: [
+    {
+      title: 'Web Development with AI',
+      program: 'UniCODE Program',
+      provider: 'CODED Academy',
+      description:
+        'Completed a 7-day course in the Web Development with AI track and submitted the final project.',
+      issued: 'November 2026',
+      image: '/certifications/web-development-with-ai-coded.png',
+      file: '/certifications/web-development-with-ai-coded.pdf',
+    },
+  ],
   currentlyLearning: ['JavaScript'],
   contact: {
     email: 'AbdulazizAlhamada.personal@outlook.com',
